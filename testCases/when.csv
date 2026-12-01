@@ -71,6 +71,9 @@ on      ,both ,fast  ,when  ,tools ,whenBlock ,drop_not_timestamps         ,y   
 on      ,both ,fast  ,when  ,tools ,whenBlock ,repair_fail                 ,y    ,repair
 on      ,both ,fast  ,when  ,tools ,whenBlock ,repair_fail_2               ,y    ,timestamps & repair
 on      ,both ,fast  ,when  ,tools ,whenBlock ,fix_and_check_bad           ,y    ,timestamps & fix & check
+on      ,both ,fast  ,when  ,tools ,whenBlock ,truncate_not_timestamps     ,y    ,truncate = 100
+on      ,both ,fast  ,when  ,tools ,whenBlock ,truncate_test_mode          ,y    ,timestamps & truncate = 100
+on      ,both ,fast  ,when  ,tools ,whenBlock ,truncate_beyond_end         ,y    ,timestamps & truncate = 999999999
 
 on      ,both ,fast  ,when  ,tools ,whenBlock ,missing_hash_2689           ,y    ,blocks = 0x0f1217b92276cd17608d4212879739e6a5ec388bd7a03bef9798655234afd2b4
 on      ,both ,fast  ,when  ,tools ,whenBlock ,block_not_found             ,y    ,blocks = 0x0f1217b92276cd17608d4212879739e6a5ec388bd7a03bef9798655234afd2b2

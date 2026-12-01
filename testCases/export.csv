@@ -124,7 +124,7 @@ on     , both, fast , export  , apps, acctExport, simple_prefund3        , y   ,
 on     , both, slow , export  , apps, acctExport, simple_seed_1          , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & last_block = 9000000 & fmt = json
 on     , both, fast , export  , apps, acctExport, old_bug                , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & max_records = 1 & first_record = 212 & fmt = json
 on     , both, fast , export  , apps, acctExport, export                 , n   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & max_records = 2 & fmt = txt
-on     , both, fast , export  , apps, acctExport, ens_test_export        , y   , addrs = rhyslindmark.eth & first_block = 4037786 & last_block = 4081450
+on     , both, fast , export  , apps, acctExport, ens_test_export        , y   , addrs = 0xff9387a9aae1f5daab1cd8eb0e92113ea9d19ca3 & first_block = 4037786 & last_block = 4081450
 on     , both, fast , export  , apps, acctExport, old_bug2_5             , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & max_records = 1 & first_record = 6 & fmt = json
 
 # Tests --load option (since removed)

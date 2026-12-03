@@ -64,6 +64,11 @@ on      ,both ,fast  ,receipts ,tools ,getReceipts ,cache_and_decache      ,y   
 on      ,both ,fast  ,receipts ,tools ,getReceipts ,cache_one              ,y    ,transactions = 46147.0 & cache
 on      ,both ,fast  ,receipts ,tools ,getReceipts ,decache_one            ,y    ,transactions = 46147.0 & decache
 
+# Blob fees (EIP-4844, post Dencun): 19973190.3 is a blob transaction; 19426586.0 is before Dencun
+on      ,both ,fast  ,receipts ,tools ,getReceipts ,blob_fields            ,y    ,transactions = 19973190.3 & fmt = json
+on      ,both ,fast  ,receipts ,tools ,getReceipts ,blob_fields_txt        ,y    ,transactions = 19973190.3
+on      ,both ,fast  ,receipts ,tools ,getReceipts ,blob_fields_pre        ,y    ,transactions = 19426586.0 & fmt = json
+
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache
 on      ,both ,fast  ,receipts ,tools ,getReceipts ,caps_allowed           ,y    ,transactions = 12.0 & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & fail_on_purpose

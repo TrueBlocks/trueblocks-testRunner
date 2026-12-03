@@ -141,6 +141,7 @@ func clearCache() error {
 		"0x08166f02313feae18bb044e7877c808b55b5bf58",
 		"0x65b0d5e1dc0dee0704f53f660aa865c72e986fc7",
 		"0x868b8fd259abfcfdf9634c343593b34ef359641d",
+		"0x9726bed3d2e3b4b6221d4eec4f35ea22b7198f57", // statement_blob_fees: freshened past 17M by its .env
 		"0xc713e5e149d5d0715dcd1c156a020976e7e56b88",
 		"0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c",
 		"0xec3ef464bf821c3b10a18adf9ac7177a628e87cc",

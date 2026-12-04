@@ -46,8 +46,10 @@ on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_err_no_addrs
 on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_err_all_addrs,y    ,truncate = 15000000 & all & addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d
 on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_err_list,y    ,truncate = 15000000 & list
 on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_err_latest,y    ,truncate = 999999999 & addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d
-on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_dry_run,y    ,truncate = 15000000 & dry_run & addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & addrs = 0x9726bed3d2e3b4b6221d4eec4f35ea22b7198f57
-on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_not_found,y    ,truncate = 15000000 & dry_run & addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & addrs = 0x1234567890123456789012345678901234567890
+on      ,both ,fast  ,list     ,apps ,acctExport ,list_prepare_4           ,y    ,addrs = 0x00ad1a7b0ef4d3c5070d73b9412b6ed22efb7533 & fmt = json & last_block = 2873700
+on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_dry_run,y    ,truncate = 2000000 & dry_run & addrs = 0x00ad1a7b0ef4d3c5070d73b9412b6ed22efb7533
+on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_not_found,y    ,truncate = 2000000 & dry_run & addrs = 0x00ad1a7b0ef4d3c5070d73b9412b6ed22efb7533 & addrs = 0x1234567890123456789012345678901234567890
+on      ,both ,fast  ,monitors ,apps ,acctExport ,monitors_truncate_cleanup,y    ,addrs = 0x00ad1a7b0ef4d3c5070d73b9412b6ed22efb7533 & decache
 
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether

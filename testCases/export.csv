@@ -54,6 +54,7 @@ on     , both, fast , export  , apps, acctExport, neighbor1_csv          , n   ,
 on     , both, fast , export  , apps, acctExport, summary_1              , y   , addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 & summary & first_block = 46000 & last_block = 47000
 on     , both, fast , export  , apps, acctExport, summary_2              , y   , addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 & neighbors & summary & verbose & first_block = 46000 & last_block = 47000
 on     , both, fast , export  , apps, acctExport, summary_3              , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & summary & verbose & last_block = 15508000 & max_records = 10
+on     , both, fast , export  , apps, acctExport, summary_4              , y   , addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 0x5df9b87991262f6ba471f09758cde1c0fc1de734 & summary & verbose & first_block = 46147 & last_block = 46219
 
 # Testing --trace
 on     , both, fast , export  , apps, acctExport, export_traces          , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & traces & max_records = 5 & last_block = 1506480 & fmt = json

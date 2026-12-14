@@ -63,8 +63,9 @@ delay   ,both ,fast  ,traces ,tools ,getTraces ,multi_articulate    ,y    ,trans
 
 # These used to create a phony trace for contract creation which was needed for reconciliation. They pass but may indicate a future issue with recons
 on      ,both ,medi  ,traces ,tools ,getTraces ,suicidesend_1       ,y    ,transactions = 0x343ba476313771d4431018d7d2e935eba2bfe26d5be3e6cb84af6817fd0e4309
-on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_supress        ,y    ,transactions = 0x37c469573ca24f538d91f39e9d0b8d49927a36d70496ef74521cbf5c44a056d4 & fmt = json
-on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_show           ,y    ,transactions = 0x37c469573ca24f538d91f39e9d0b8d49927a36d70496ef74521cbf5c44a056d4 & fmt = json
+on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_supress        ,y    ,transactions = 0x0f5d5dbb913d6223f1e15306631d2f65400ccc36e64f5a4502e682c3b6f21a7e & fmt = json
+on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_show           ,y    ,transactions = 0x343ba476313771d4431018d7d2e935eba2bfe26d5be3e6cb84af6817fd0e4309 & max_traces = 1000 & fmt = json
+on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_max_one        ,y    ,transactions = 0x343ba476313771d4431018d7d2e935eba2bfe26d5be3e6cb84af6817fd0e4309 & max_traces = 1 & fmt = json
 
 # These work, but they are slow so we do not run them
 on      ,both ,fast  ,traces ,tools ,getTraces ,decache_remove_me   ,y    ,transactions = 4370000.* 4370001.* 4370002.* & decache

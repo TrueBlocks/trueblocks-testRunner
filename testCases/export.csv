@@ -117,8 +117,8 @@ on     , both, fast , export  , apps, acctExport, simple_prefund2        , y   ,
 on     , both, fast , export  , apps, acctExport, reverted               , n   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & reverted & max_records = 2 & fmt = txt
 on     , both, fast , export  , apps, acctExport, reverted_fourbytes     , n   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & reverted & fourbytes = 0xab832b43 & max_records = 2 & fmt = txt
 
-with   , both, fast , export  , apps, acctExport, not_withdrawals        , y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & first_block = 17013606 & last_block = 17083530 & fmt = json
-with   , both, fast , export  , apps, acctExport, withdrawals            , y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & withdrawals & first_block = 17013606 & last_block = 17083530 & fmt = json
+on     , cmd, fast , export  , apps, acctExport, not_withdrawals        , y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & first_block = 17013606 & last_block = 17083530 & fmt = json
+on     , cmd, fast , export  , apps, acctExport, withdrawals            , y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & withdrawals & first_block = 17013606 & last_block = 17083530 & fmt = json
 on     , both, fast , export  , apps, acctExport, withdrawals_fail       , y   , addrs = chasewright.eth & withdrawals & logs & first_block = 17048500 & last_block = 17139600 & fmt = json
 
 on     , both, fast , export  , apps, acctExport, invalid_key            , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10296792 & fmt = json & from
@@ -187,6 +187,7 @@ on     , both, fast , export  , apps, acctExport, statement_withdrawals  , y   ,
 on     , cmd, fast , export  , apps, acctExport, statement_wd_only      , y   , addrs = chasewright.eth & statements & first_block = 17048548 & last_block = 17052654 & fmt = json
 on     , cmd, fast , export  , apps, acctExport, statement_wd_gap       , y   , addrs = chasewright.eth & statements & first_block = 17134397 & last_block = 17335751 & fmt = json
 on     , cmd, fast , export  , apps, acctExport, statement_burnt_fee    , y   , addrs = chasewright.eth & statements & first_block = 17303931 & last_block = 17303932 & fmt = json
+on     , cmd, fast , export  , apps, acctExport, statement_wd_multi     , y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & statements & first_block = 17053367 & last_block = 17053368 & fmt = json
 on     , both, fast , export  , apps, acctExport, statement_2            , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json
 on     , both, fast , export  , apps, acctExport, statement_2_ether      , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json & ether
 on     , both, fast , export  , apps, acctExport, statement_3            , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json

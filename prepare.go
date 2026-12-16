@@ -140,6 +140,7 @@ func clearCache() error {
 	exportAddrs := []string{
 		"0x08166f02313feae18bb044e7877c808b55b5bf58",
 		"0x0e39e47eebd12cc4d08b214a0037c63c78f1fc63", // chasewright.eth, the _wd_ and statement_burnt_fee tests: freshened past 17M by their .env
+		"0x6193f68d97921f4765d72a3e6964fc990c59e0e5", // withdrawals, not_withdrawals and statement_wd_multi: freshened past 17M by their .env
 		"0x65b0d5e1dc0dee0704f53f660aa865c72e986fc7",
 		"0x868b8fd259abfcfdf9634c343593b34ef359641d",
 		"0x9726bed3d2e3b4b6221d4eec4f35ea22b7198f57", // statement_blob_fees: freshened past 17M by its .env

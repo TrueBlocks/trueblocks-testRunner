@@ -46,8 +46,15 @@ func main() {
 			logger.Fatal(err)
 		}
 
-		if err := downloadAbis(); err != nil {
+		if err := prepareTestAbis(); err != nil {
 			logger.Fatal(err)
+		}
+
+		// Only a recording run reads the regular ABI folder, so only it needs these downloaded
+		if isRecordingTestAbis() {
+			if err := downloadAbis(); err != nil {
+				logger.Fatal(err)
+			}
 		}
 
 		routeList, modeList := getRoutesAndModes()

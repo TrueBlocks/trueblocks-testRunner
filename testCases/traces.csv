@@ -47,6 +47,8 @@ on      ,both ,medi  ,traces ,tools ,getTraces ,prev_bug2_2         ,y    ,trans
 on      ,both ,fast  ,traces ,tools ,getTraces ,from_raw            ,y    ,transactions = 4000000.5 & fmt = json
 on      ,both ,fast  ,traces ,tools ,getTraces ,04_01               ,y    ,transactions = 0x3d762e5f4c2a5c4ed3f4678d81f9078ff68e9d236d87dbcf3eee024dbb11f497 & fmt = json
 on      ,both ,medi  ,traces ,tools ,getTraces ,25_01               ,y    ,transactions = 0x8324490c68e6268db9eadcb4ce8303ee1d256e480f7637853bb13a3ae1fe1328 & fmt = json
+on      ,both ,medi  ,traces ,tools ,getTraces ,suicide_before      ,y    ,transactions = 3189951.12 & articulate & fmt = json
+on      ,both ,medi  ,traces ,tools ,getTraces ,suicide_at          ,y    ,transactions = 0x8324490c68e6268db9eadcb4ce8303ee1d256e480f7637853bb13a3ae1fe1328 & articulate & fmt = json
 on      ,cmd  ,fast  ,traces ,tools ,getTraces ,by_filebad          ,n    ,bad & file = cmd_file
 on      ,cmd  ,fast  ,traces ,tools ,getTraces ,by_file             ,n    ,file = cmd_file
 

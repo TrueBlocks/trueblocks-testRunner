@@ -40,6 +40,7 @@ on      ,both ,fast  ,state ,tools ,getState ,mode_nonce                     ,y 
 on      ,both ,fast  ,state ,tools ,getState ,mode_code                      ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = code & blocks = 2500000
 on      ,both ,fast  ,state ,tools ,getState ,mode_storage                   ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = storage & blocks = 2500000
 on      ,both ,slow  ,state ,tools ,getState ,mode_deployed                  ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = deployed & blocks = 2500000
+on      ,both ,fast  ,state ,tools ,getState ,suicide_after                  ,y    ,addrs = 0xd450aafdb8a225c901d5379a3d0ff8fea1344bfa & parts = accttype & blocks = 3189961 3189962
 on      ,both ,fast  ,state ,tools ,getState ,mode_accttype                  ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = accttype & blocks = 2500000
 on      ,both ,fast  ,state ,tools ,getState ,mode_some                      ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = some & blocks = 2500000
 on      ,both ,medi  ,state ,tools ,getState ,mode_all                       ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = all & blocks = 2500000

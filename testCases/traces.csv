@@ -62,6 +62,7 @@ on      ,both ,fast  ,traces ,tools ,getTraces ,articulated         ,y    ,trans
 
 # Issue #2793: This fails for an unknown reason for multiple tools
 abis-test,both ,fast  ,traces ,tools ,getTraces ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
+on      ,both ,fast  ,traces ,tools ,getTraces ,multi_articulate_strict ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & strict & fmt = json
 
 # These used to create a phony trace for contract creation which was needed for reconciliation. They pass but may indicate a future issue with recons
 on      ,both ,medi  ,traces ,tools ,getTraces ,suicidesend_1       ,y    ,transactions = 0x343ba476313771d4431018d7d2e935eba2bfe26d5be3e6cb84af6817fd0e4309

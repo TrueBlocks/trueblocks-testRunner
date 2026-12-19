@@ -98,6 +98,8 @@ on      ,both ,fast  ,transactions ,tools ,getTrans ,multi_articulate     ,y    
 
 # These work, but they are slow
 abis-test,both ,fast  ,transactions ,tools ,getTrans ,multi_articulate_tra ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json & traces
+on      ,both ,fast  ,transactions ,tools ,getTrans ,multi_articulate_strict ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & strict & fmt = json & traces
+on      ,both ,fast  ,transactions ,tools ,getTrans ,strict_no_articulate ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & strict & fmt = json
 
 # These behave differently on local vs. remote testing - failed articulation - probably cache
 abis-test,both ,slow  ,transactions ,tools ,getTrans ,broken_unparseable   ,y    ,transactions = 0xd886ab84df63e4eeb3ea07ccf12fa1f752afdc4d7b82ab4d71c95adae1d86b1f & fmt = json & articulate

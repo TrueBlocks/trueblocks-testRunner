@@ -61,7 +61,7 @@ on      ,cmd  ,slow  ,traces ,tools ,getTraces ,articulate          ,y    ,trans
 on      ,both ,fast  ,traces ,tools ,getTraces ,articulated         ,y    ,transactions = 0xbd5d20e6920eef711db55bf36995a3ee538926318e3d33bfb8c45c4d47300f33 & fmt = json & articulate
 
 # Issue #2793: This fails for an unknown reason for multiple tools
-abis-test,both ,fast  ,traces ,tools ,getTraces ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
+on       ,both ,fast  ,traces ,tools ,getTraces ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
 on      ,both ,fast  ,traces ,tools ,getTraces ,multi_articulate_strict ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & strict & fmt = json
 
 # These used to create a phony trace for contract creation which was needed for reconciliation. They pass but may indicate a future issue with recons

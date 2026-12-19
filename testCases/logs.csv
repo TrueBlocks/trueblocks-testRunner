@@ -41,7 +41,7 @@ on      ,both ,fast  ,logs  ,tools ,getLogs ,filter_1_both       ,y    ,transact
 on      ,both ,fast  ,logs  ,tools ,getLogs ,filter_2_both       ,y    ,transactions = 15001001.0 15001001.1 & emitter = 0x514910771af9ca656af840dff83e8264ecf986ca & emitter = 0x9194fbb0363c5dc78bc918f888a5b87781bb9d00 & topic = 0x1c411e9a96e071241c2f21f7726b17ae89e3cab4c78be50e062b03a9fffbbad1 & topic = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef & fmt = json
 
 # This fails for an unknown reason for multiple tools
-delay   ,both ,fast  ,logs  ,tools ,getLogs ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
+on      ,both ,fast  ,logs  ,tools ,getLogs ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
 
 on      ,cmd  ,fast  ,logs  ,tools ,getLogs ,by_filebad          ,y    ,file = cmd_file & bad
 on      ,cmd  ,slow  ,logs  ,tools ,getLogs ,by_file             ,y    ,file = cmd_file

@@ -98,7 +98,7 @@ func parseCsv(filePath string) ([]TestCase, error) {
 	const requiredFields = 9
 	lineNumber := 0
 	testCases := make([]TestCase, 0, 200)
-	enableMarks := strings.Split(os.Getenv("TB_TEST_ENABLE"), ",")
+	enableMarks := strings.Split(os.Getenv("TB_TEST_ENABLED"), ",")
 	for {
 		lineNumber++
 		csvRecord, err := reader.Read()

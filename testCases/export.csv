@@ -65,7 +65,7 @@ on     , both, fast , export  , apps, acctExport, factory_traces         , y   ,
 on     , both, fast , export  , apps, acctExport, factory_traces_v       , y   , addrs = 0x8b3b3b624c3c0397d3da8fd861512393d51dcbac & traces & factory & last_block = 1603174 & verbose
 
 # Testing --articulation
-off    , both, fast , export  , apps, acctExport, old_bug2_1             , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_record = 1 & max_records = 1 & fmt = json
+on     , both, fast , export  , apps, acctExport, old_bug2_1             , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_record = 1 & max_records = 1 & fmt = json
 slow   , both, fast , export  , apps, acctExport, old_bug2_336           , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_record = 336 & max_records = 2 & fmt = json
 
 # Testing --logs
@@ -91,13 +91,13 @@ on     , both, fast , export  , apps, acctExport, receipts_emitter_fail  , y   ,
 
 # Testing --approvals
 on     , both, fast , export  , apps, acctExport, export_approvals       , y   , addrs = trueblocks.eth & approvals & max_records = 3 & fmt = json & cache
-off    , both, fast , export  , apps, acctExport, export_approvals_art   , y   , addrs = trueblocks.eth & approvals & articulate & max_records = 3 & fmt = json
+on     , both, fast , export  , apps, acctExport, export_approvals_art   , y   , addrs = trueblocks.eth & approvals & articulate & max_records = 3 & fmt = json
 on     , both, fast , export  , apps, acctExport, export_approvals_csv   , n   , addrs = trueblocks.eth & approvals & max_records = 3 & fmt = csv
 on     , both, fast , export  , apps, acctExport, export_wo_emitter      , y   , addrs = trueblocks.eth & approvals & max_records = 30 & cache & fmt = json
 on     , both, fast , export  , apps, acctExport, export_with_emitter    , y   , addrs = trueblocks.eth & approvals & max_records = 30 & cache & emitter = 0x6b175474e89094c44da98b954eedeac495271d0f & fmt = json
 
 on     , both, fast , export  , apps, acctExport, export_approvals_logs  , y   , addrs = trueblocks.eth & approvals & logs & max_records = 3 & fmt = json & cache
-off    , both, fast , export  , apps, acctExport, export_approvals_art_logs, y   , addrs = trueblocks.eth & approvals & logs & articulate & max_records = 3 & fmt = json
+on     , both, fast , export  , apps, acctExport, export_approvals_art_logs, y   , addrs = trueblocks.eth & approvals & logs & articulate & max_records = 3 & fmt = json
 on     , both, fast , export  , apps, acctExport, export_approvals_csv_logs, n   , addrs = trueblocks.eth & approvals & logs & max_records = 3 & fmt = csv
 on     , both, fast , export  , apps, acctExport, export_wo_emitter_logs , y   , addrs = trueblocks.eth & approvals & logs & max_records = 30 & cache & fmt = json
 on     , both, fast , export  , apps, acctExport, export_with_emitter_logs, y   , addrs = trueblocks.eth & approvals & logs & max_records = 30 & cache & emitter = 0x6b175474e89094c44da98b954eedeac495271d0f & fmt = json

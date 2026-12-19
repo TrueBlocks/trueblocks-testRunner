@@ -13,6 +13,8 @@ on       ,both ,fast  ,abis  ,tools ,grabABI ,known_bug1          ,y    ,addrs =
 on       ,both ,fast  ,abis  ,tools ,grabABI ,known_bug1_again    ,y    ,addrs = 0xe94327d07fc17907b4db788e5adf2ed424addff6 & fmt = json
 on       ,both ,fast  ,abis  ,tools ,grabABI ,known_bug2          ,y    ,addrs = 0xef638b4305b8a1620f4e0e562e127f1181ae16d2 & fmt = json
 on       ,both ,fast  ,abis  ,tools ,grabABI ,known_bug2_again    ,y    ,addrs = 0xef638b4305b8a1620f4e0e562e127f1181ae16d2 & fmt = json
+on       ,both ,fast  ,abis  ,tools ,grabABI ,tuples_list         ,y    ,addrs = 0x7d655c57f71464b6f83811c55d84009cd9f5221c & fmt = json & verbose
+on       ,both ,fast  ,abis  ,tools ,grabABI ,tuples_nested       ,y    ,addrs = 0x1e0447b19bb6ecfdae1e4ae1694b0c3659614e4e & fmt = json & verbose
 on       ,both ,fast  ,abis  ,tools ,grabABI ,fmt_newfields       ,y    ,addrs = 0xffa93aacf49297d51e211817452839052fdfb961
 on       ,both ,fast  ,abis  ,tools ,grabABI ,fmt_default         ,y    ,addrs = 0xe94327d07fc17907b4db788e5adf2ed424addff6
 on       ,both ,fast  ,abis  ,tools ,grabABI ,fmt_txt             ,n    ,addrs = 0xe94327d07fc17907b4db788e5adf2ed424addff6 & fmt = txt

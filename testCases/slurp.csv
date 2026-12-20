@@ -44,7 +44,7 @@ on      ,both ,slow  ,slurp ,tools ,ethslurp ,es_no_perpage_count ,y    ,addrs =
 on      ,both ,slow  ,slurp ,tools ,ethslurp ,es_no_either_count  ,y    ,addrs = 0x9519afbc60719a83c470ceec41e32d3e4b8b262e & blocks = 0-1500000 & appearances & source = etherscan & count & page = 2 & per_page = 12 & fmt = json
 on      ,both ,slow  ,slurp ,tools ,ethslurp ,too_few             ,y    ,addrs = 0x9519afbc60719a83c470ceec41e32d3e4b8b262e & blocks = 0-1500000 & per_page = 2 & fmt = json
 
-on      ,both ,medi  ,slurp ,tools ,ethslurp ,ens_test            ,y    ,addrs = wolfofethereum.eth & parts = int & blocks = 12524380-13675400 & fmt = json
+on      ,both ,medi  ,slurp ,tools ,ethslurp ,ens_test            ,y    ,addrs = 0x0559a413a3ab19508a144aeebc474eb14c5e76ce & parts = int & blocks = 12524380-13675400 & fmt = json
 on      ,both ,medi  ,slurp ,tools ,ethslurp ,block_range         ,y    ,addrs = 0x63c8c29af409bd31ec7ddeea58ff14f21e8980b0 & blocks = 4186279-4186301 & fmt = json
 
 on      ,both ,fast  ,slurp ,tools ,ethslurp ,redir_output        ,y    ,addrs = 0x1324e7b922b30B49Ab8EA81086341cc41C249346 & parts = ext & blocks = 3730547-3730590 & output = output_test_file
@@ -59,4 +59,4 @@ shit    ,both ,fast  ,slurp ,tools ,ethslurp ,internal            ,y    ,addrs =
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether
 on      ,both ,fast  ,slurp ,tools ,ethslurp ,caps_allowed        ,y    ,addrs=trueblocks.eth & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether & fail_on_purpose
-on      ,both ,fast  ,slurp ,tools ,ethslurp ,caps_disallowed_1   ,y    ,addrs=trueblocks.eth & wei
+on      ,both ,fast  ,slurp ,tools ,ethslurp ,caps_disallowed_1   ,y    ,addrs=trueblocks.eth & blocks = 0-20924809 & wei

@@ -107,6 +107,7 @@ on       ,both ,fast  ,transactions ,tools ,getTrans ,revert_not_err       ,y   
 on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_function       ,y    ,transactions = 0xd9bf8045fca325d2ca296d74597c3a2c851233f1d97b25cafad4f122629d4d12 & articulate & fmt = json
 on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_no_inputs      ,y    ,transactions = 0x5ba3401ffd710e9e95b6b54bee377761539f930a9ff127ea8fa0790a732867fe & articulate & fmt = json
 on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_one_input      ,y    ,transactions = 0xb400d197d00e89561e8e25ada76b98168235669ff4748c844f9a8b6b229c78c8 & articulate & fmt = json
+on       ,both ,fast  ,transactions ,tools ,getTrans ,emoji_string         ,y    ,transactions = 0x88423e26da2fd630a2c6c9666cbbb35e85f171f6436de0ccef016fe69d67b018 & articulate & fmt = json
 on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_none           ,y    ,transactions = 0x9447385b28a5fa121bdd7bd16f94c668cf6655f73419f11a5fa5b0687a3c3d62 & articulate & fmt = json
 on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_not_a_call     ,y    ,transactions = 0xfd8549b52d44d4755fcc6986e3ce068f715cd7cd71278e59b47b4d577b6b66a3 & articulate & fmt = json
 

@@ -42,6 +42,8 @@ on      ,both ,fast  ,logs  ,tools ,getLogs ,filter_2_both       ,y    ,transact
 
 # This fails for an unknown reason for multiple tools
 on      ,both ,fast  ,logs  ,tools ,getLogs ,multi_articulate    ,y    ,transactions = 0x5ca444001d797c50d46e077a245e563593cf313f960619b3deff022c8694b04f & articulate & fmt = json
+on      ,both ,fast  ,logs  ,tools ,getLogs ,guess_event         ,y    ,transactions = 0x715e61fdc2b6970d3d1743821ba0d9bad2b200038030de919bee30529502e028 & topic = 0x72015ace03712f361249380657b3d40777dd8f8a686664cab48afd9dbbe4499f & articulate & fmt = json
+on      ,both ,fast  ,logs  ,tools ,getLogs ,guess_event_ambig   ,y    ,transactions = 0x213837823954a801b4e0a02b8924b151d23dfa473a44d66c6cf5779cc8c7ab42 & topic = 0x2caecd17d02f56fa897705dcc740da2d237c373f70686f4e0d9bd3bf0400ea7a & articulate & fmt = json
 
 on      ,cmd  ,fast  ,logs  ,tools ,getLogs ,by_filebad          ,y    ,file = cmd_file & bad
 on      ,cmd  ,slow  ,logs  ,tools ,getLogs ,by_file             ,y    ,file = cmd_file

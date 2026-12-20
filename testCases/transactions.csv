@@ -104,6 +104,11 @@ on      ,both ,fast  ,transactions ,tools ,getTrans ,strict_no_articulate ,y    
 # These behave differently on local vs. remote testing - failed articulation - probably cache
 on       ,both ,slow  ,transactions ,tools ,getTrans ,broken_unparseable   ,y    ,transactions = 0xd886ab84df63e4eeb3ea07ccf12fa1f752afdc4d7b82ab4d71c95adae1d86b1f & fmt = json & articulate
 on       ,both ,fast  ,transactions ,tools ,getTrans ,revert_not_err       ,y    ,transactions = 0x3551dac5e91df7f27c78118daa0da81211ad38acc527c08c74c5a7724397d49c & articulate & fmt = json & traces
+on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_function       ,y    ,transactions = 0xd9bf8045fca325d2ca296d74597c3a2c851233f1d97b25cafad4f122629d4d12 & articulate & fmt = json
+on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_no_inputs      ,y    ,transactions = 0x5ba3401ffd710e9e95b6b54bee377761539f930a9ff127ea8fa0790a732867fe & articulate & fmt = json
+on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_one_input      ,y    ,transactions = 0xb400d197d00e89561e8e25ada76b98168235669ff4748c844f9a8b6b229c78c8 & articulate & fmt = json
+on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_none           ,y    ,transactions = 0x9447385b28a5fa121bdd7bd16f94c668cf6655f73419f11a5fa5b0687a3c3d62 & articulate & fmt = json
+on       ,both ,fast  ,transactions ,tools ,getTrans ,guess_not_a_call     ,y    ,transactions = 0xfd8549b52d44d4755fcc6986e3ce068f715cd7cd71278e59b47b4d577b6b66a3 & articulate & fmt = json
 
 # This one is odd - it works on cmd line but not the server. Most likely because the server is not started from the same folder for testing remotely and cannot find the custom abi file
 on      ,cmd  ,slow  ,transactions ,tools ,getTrans ,articulate           ,y    ,transactions = 6513870.62 6687987.11 0x5f965cb0a6c3ea59454bc12cce0ed41017ec7effd2196f81f2fad45149f26e12 & articulate & fmt = json & traces

@@ -77,10 +77,20 @@ on     , both, fast , export  , apps, acctExport, logs_topics            , y   ,
 
 on     , both, fast , export  , apps, acctExport, export_logs            , y   , addrs = 0xbb9bc244d798123fde783fcc1c72d3bb8c189413 & logs & first_block = 1429283 & last_block = 1429468 & fmt = json
 on     , both, fast , export  , apps, acctExport, export_logs_art        , y   , addrs = 0xbb9bc244d798123fde783fcc1c72d3bb8c189413 & logs & first_block = 1429283 & last_block = 1429468 & fmt = json & articulate
-on     , both, fast , export  , apps, acctExport, export_emoji           , y   , addrs = 0x92a6088eebb1378cd38908ccf15c144824a5f870 & articulate & first_block = 15203968 & last_block = 15203969 & fmt = json
+on     , both, fast , export  , apps, acctExport, export_emoji           , y   , addrs = 0x92a6088eebb1378cd38908ccf15c144824a5f870 & articulate & first_block = 15203968 & last_block = 15203969 & fmt = json & all_logs
 on     , both, fast , export  , apps, acctExport, export_logs_emit       , n   , addrs = 0xbb9bc244d798123fde783fcc1c72d3bb8c189413 & logs & emitter = 0xbb9bc244d798123fde783fcc1c72d3bb8c189413 & first_block = 1429283 & last_block = 1429468 & fmt = csv
 on     , both, fast , export  , apps, acctExport, export_relevant_not    , y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & logs & last_block = 10272064 & fmt = json & max_records = 100
 on     , both, fast , export  , apps, acctExport, export_emit_not_relev  , n   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & logs & emitter = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & last_block = 10272064 & fmt = csv
+# Testing --all_logs (by default only logs that mention the address are shown)
+on     , both, fast , export  , apps, acctExport, relevant_mixed         , y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & last_block = 10272064 & max_records = 5 & fmt = json
+on     , both, fast , export  , apps, acctExport, all_logs_mixed         , y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & last_block = 10272064 & max_records = 5 & fmt = json & all_logs
+on     , both, fast , export  , apps, acctExport, relevant_none          , y   , addrs = 0x92a6088eebb1378cd38908ccf15c144824a5f870 & first_block = 15203968 & last_block = 15203969 & fmt = json
+on     , both, fast , export  , apps, acctExport, all_logs_none          , y   , addrs = 0x92a6088eebb1378cd38908ccf15c144824a5f870 & first_block = 15203968 & last_block = 15203969 & fmt = json & all_logs
+on     , both, fast , export  , apps, acctExport, relevant_in_data       , y   , addrs = 0xff9387a9aae1f5daab1cd8eb0e92113ea9d19ca3 & first_block = 4037800 & last_block = 4037801 & fmt = json
+on     , both, fast , export  , apps, acctExport, all_logs_receipts      , y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & receipts & last_block = 10272064 & max_records = 5 & fmt = json & all_logs
+on     , both, fast , export  , apps, acctExport, all_logs_logs          , y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & logs & last_block = 10272064 & max_records = 100 & fmt = json & all_logs
+on     , both, fast , export  , apps, acctExport, relevant_approvals     , y   , addrs = trueblocks.eth & approvals & first_block = 10957469 & last_block = 10957470 & fmt = json
+on     , both, fast , export  , apps, acctExport, all_logs_approvals     , y   , addrs = trueblocks.eth & approvals & first_block = 10957469 & last_block = 10957470 & fmt = json & all_logs
 on     , both, fast , export  , apps, acctExport, export_logs_topics     , y   , addrs = 0x111111517e4929d3dcbdfa7cce55d30d4b6bc4d6 & logs & topic = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef & max_records = 10 & fmt = json
 on     , both, fast , export  , apps, acctExport, export_logs_topics_10  , n   , addrs = 0x111111517e4929d3dcbdfa7cce55d30d4b6bc4d6 & logs & topic = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef & max_records = 10 & fmt = csv
 on     , both, fast , export  , apps, acctExport, export_logs_topics_3   , n   , addrs = 0x111111517e4929d3dcbdfa7cce55d30d4b6bc4d6 & logs & topic = 0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef & max_records = 3 & fmt = csv

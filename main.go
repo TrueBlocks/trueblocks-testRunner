@@ -138,7 +138,7 @@ func parseCsv(filePath string) ([]TestCase, error) {
 				isEnabled = false
 				for _, mark := range enableMarks {
 					mark = strings.Trim(mark, " ")
-					if rec.Enabled == mark {
+					if rec.Enabled == mark || strings.HasPrefix(rec.Enabled, mark+"-") {
 						isEnabled = true
 						break
 					}

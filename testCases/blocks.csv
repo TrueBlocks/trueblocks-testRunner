@@ -128,6 +128,9 @@ on      ,both ,fast  ,blocks ,tools ,getBlocks ,decache_traces        ,y    ,blo
 on      ,both ,fast  ,blocks ,tools ,getBlocks ,blob_fields           ,y    ,blocks = 19973190
 on      ,both ,fast  ,blocks ,tools ,getBlocks ,blob_fields_pre       ,y    ,blocks = 19426586
 
+ddos-slow,both ,slow  ,blocks ,tools ,getBlocks ,ddos_block_traces   ,y    ,blocks = 2283417 & traces & fmt = json
+ddos-slow,both ,slow  ,blocks ,tools ,getBlocks ,ddos_block_count_traces,y    ,blocks = 2283417 & count & traces & fmt = json
+
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether
 on      ,both ,fast  ,blocks ,tools ,getBlocks ,caps_allowed          ,y    ,blocks = 3000000 & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether & fail_on_purpose

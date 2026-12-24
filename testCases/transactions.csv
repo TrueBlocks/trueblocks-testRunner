@@ -137,6 +137,10 @@ on      ,both ,fast  ,transactions ,tools ,getTrans ,blob_fields          ,y    
 on      ,both ,fast  ,transactions ,tools ,getTrans ,blob_fields_txt      ,y    ,transactions = 19973190.3
 on      ,both ,fast  ,transactions ,tools ,getTrans ,blob_fields_pre      ,y    ,transactions = 19426586.0 & fmt = json
 
+ddos-fast,both ,fast  ,transactions ,tools ,getTrans ,ddos_traces_fast    ,y    ,transactions = 2327653.0 & traces & fmt = json
+ddos-slow,both ,slow  ,transactions ,tools ,getTrans ,ddos_traces_slow    ,y    ,transactions = 2283417.1 & traces & fmt = json
+ddos-slow,both ,slow  ,transactions ,tools ,getTrans ,ddos_uniq_slow      ,y    ,transactions = 2283417.1 & uniq & fmt = json
+
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether
 on      ,both ,fast  ,transactions ,tools ,getTrans ,caps_allowed         ,y    ,transactions = 12.0 & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether & fail_on_purpose

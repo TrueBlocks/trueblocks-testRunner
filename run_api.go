@@ -4,8 +4,9 @@ import (
 	"fmt"
 	"io"
 	"net/http"
-	"os"
 	"strings"
+
+	"github.com/TrueBlocks/trueblocks-chifra/v6/pkg/file"
 )
 
 func (t *TestCase) ApiTest() (string, error) {
@@ -19,34 +20,22 @@ func (t *TestCase) ApiTest() (string, error) {
 	// Set the User-Agent header
 	request.Header.Set("User-Agent", "testRunner")
 
-	// Check if config.file exists
-	// TODO: NOTE THAT THIS DOES NOT WORK. IT DOES NOT
-	// TODO: FIND THE RIGHT _curl.txt FILE FOR THIS
-	// TODO: TEST CASE.
-	if _, err := os.Stat("config.file"); err == nil {
-		configData, err := os.ReadFile("config.file")
-		if err != nil {
-			fmt.Println("Error reading config file:", err)
-			return "", err
-		}
-
-		lines := strings.Split(string(configData), "\n")
-		for _, line := range lines {
-			if strings.HasPrefix(line, "-X ") {
-				verb := strings.TrimSpace(strings.TrimPrefix(line, "-X "))
-				request.Method = verb
-			}
-			if strings.HasPrefix(line, "-H ") {
-				header := strings.TrimSpace(strings.TrimPrefix(line, "-H "))
-				headerParts := strings.SplitN(header, ": ", 2)
-				if len(headerParts) == 2 {
-					request.Header.Set(headerParts[0], headerParts[1])
+	// A test's _curl.txt file, kept beside its gold files, gives the request's method
+	// (-X), headers (-H) and form body (-d), as the curl command line would.
+	if curlFn := t.CurlFile(); curlFn != "" {
+		for _, line := range file.AsciiFileToLines(curlFn) {
+			flag, value, _ := strings.Cut(strings.TrimSpace(line), " ")
+			value = strings.Trim(strings.TrimSpace(value), "\"")
+			switch flag {
+			case "-X":
+				request.Method = value
+			case "-H":
+				if key, val, found := strings.Cut(value, ": "); found {
+					request.Header.Set(key, val)
 				}
-			}
-			if strings.HasPrefix(line, "-d ") {
-				data := strings.TrimSpace(strings.TrimPrefix(line, "-d "))
-				request.Body = io.NopCloser(strings.NewReader(data))
-				request.ContentLength = int64(len(data))
+			case "-d":
+				request.Body = io.NopCloser(strings.NewReader(value))
+				request.ContentLength = int64(len(value))
 			}
 		}
 	}

@@ -70,6 +70,12 @@ func (tr *Runner) Run(t *TestCase) error {
 		}
 	}
 
+	if curlFn := t.CurlFile(); tr.Mode == "api" && curlFn != "" {
+		for _, line := range file.AsciiFileToLines(curlFn) {
+			logger.Info("CURL: " + line)
+		}
+	}
+
 	msg := t.Route + "?"
 	if tr.Mode == "cmd" {
 		msg = "chifra "
@@ -78,6 +84,13 @@ func (tr *Runner) Run(t *TestCase) error {
 		}
 	}
 	logger.Info(msg + t.OptionsForMode(tr.Mode))
+
+	restoreConfig := t.UseCustomConfig()
+	defer restoreConfig()
+	if tr.Mode == "sdk" {
+		clearEnv := UseNameEnv(envFn)
+		defer clearEnv()
+	}
 
 	wasTested = true
 	if results, err := t.InnerTest(tr.Mode); err != nil {

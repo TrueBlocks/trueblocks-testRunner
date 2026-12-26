@@ -121,6 +121,17 @@ func (t *TestCase) GetOutputPaths(mode string) (string, string, string, string) 
 	return workFn, goldFn, envFn, outputFn
 }
 
+// CurlFile returns the path of the test's _curl.txt file (the request the api run
+// sends), or "" if the test has none.
+func (t *TestCase) CurlFile() string {
+	gold := strings.ReplaceAll(t.WorkingPath, "working", "gold")
+	curlFn := filepath.Join(gold, t.Filename+"_curl.txt")
+	if !file.FileExists(curlFn) {
+		return ""
+	}
+	return curlFn
+}
+
 func (t *TestCase) ProcessRedirFile() {
 	gold := strings.ReplaceAll(t.WorkingPath, "working", "gold")
 	redirFn := filepath.Join(gold, t.Filename+".redir")

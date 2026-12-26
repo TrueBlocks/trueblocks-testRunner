@@ -42,8 +42,8 @@ var routeMap = map[string]helper{
 }
 
 var modeMap = map[string]helper{
-	"sdk": {"mode", 1, true},
-	"api": {"mode", 2, true},
+	"api": {"mode", 1, true},
+	"sdk": {"mode", 2, true},
 	"cmd": {"mode", 3, true},
 }
 

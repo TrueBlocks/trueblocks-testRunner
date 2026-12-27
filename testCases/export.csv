@@ -219,9 +219,10 @@ on     , both, fast , export  , apps, acctExport, statement_norecon_1    , y   ,
 on     , both, fast , export  , apps, acctExport, statement_token_ibt    , y   , addrs = 0xec3ef464bf821c3b10a18adf9ac7177a628e87cc & statements & first_block = 7005600 & last_block = 7005780 & fmt = json
 on     , both, fast , export  , apps, acctExport, statement_forward      , y   , addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & statements & last_block = 8769141 & fmt = json & traces
 on     , both, fast , export  , apps, acctExport, statement_token_ibt_2  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & fmt = json & traces
-off    , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_1  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & decache
-off    , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_2  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & cache & fmt = json
-off    , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_3  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & traces & fmt = json
+on     , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_1  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & decache
+on     , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_2  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & cache & fmt = json
+on     , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_3  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & traces & fmt = json
+on     , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_4  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & decache
 on     , both, fast , export  , apps, acctExport, statement_failed_2572_1, y   , addrs = 0x054993ab0f2b1acc0fdc65405ee203b4271bebe6 & statements & asset = 0xf5b2c59f6db42ffcdfc1625999c81fdf17953384 & fmt = json & last_block = 15549163 & max_records = 40
 on     , both, fast , export  , apps, acctExport, statement_failed_2572_2, y   , addrs = 0x65b0d5e1dc0dee0704f53f660aa865c72e986fc7 & statements & asset = 0xc713e5e149d5d0715dcd1c156a020976e7e56b88 & fmt = json & first_block = 11670418 & last_block = 11670420
 

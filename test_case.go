@@ -114,7 +114,8 @@ func (t *TestCase) GetOutputPaths(mode string) (string, string, string, string) 
 			}
 		}
 		if len(outputFn) > 0 {
-			outputFn = filepath.Join(gold, outputFn)
+			// cmd tests run in the working folder (see CmdTest), so the output file lands there
+			outputFn = filepath.Join(working, outputFn)
 		}
 	}
 

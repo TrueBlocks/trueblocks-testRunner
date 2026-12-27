@@ -18,7 +18,15 @@ func (t *TestCase) CmdTest() (string, error) {
 		os.Remove(tmpFn)
 	}()
 
-	cmd := "cd " + filepath.Dir(goldFn) + " && "
+	// Run in the working folder, so files the command writes (--output) land in working like
+	// every other test output. Input files (--file) live in gold and are copied over first.
+	working := t.WorkingPath
+	if err := os.MkdirAll(working, 0755); err != nil {
+		return "", err
+	}
+	t.copyInputFiles(filepath.Dir(goldFn), working)
+
+	cmd := "cd " + working + " && "
 	if file.FileExists(envFn) {
 		lines := file.AsciiFileToLines(envFn)
 		for _, line := range lines {
@@ -46,4 +54,22 @@ Results in ./OUTPUT_NAME
 	}
 	contents = strings.Trim(contents, "\n\r")
 	return contents, nil
+}
+
+// copyInputFiles copies the test's --file input from the gold folder into the working
+// folder, so the command finds it by the same relative name it uses in gold.
+func (t *TestCase) copyInputFiles(gold, working string) {
+	for _, option := range t.OptionArray {
+		if !strings.HasPrefix(option, "file=") {
+			continue
+		}
+		name := strings.TrimPrefix(option, "file=")
+		if name == "" || filepath.IsAbs(name) {
+			continue
+		}
+		src := filepath.Join(gold, name)
+		if file.FileExists(src) {
+			_, _ = file.Copy(filepath.Join(working, name), src)
+		}
+	}
 }

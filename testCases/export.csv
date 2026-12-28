@@ -245,6 +245,18 @@ recon       , both, fast , export  , apps, acctExport, statement_refund_1_c, y  
 recon       , both, fast , export  , apps, acctExport, statement_refund_2_dc, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & decache
 recon       , both, fast , export  , apps, acctExport, statement_refund_2_fresh, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_refund_2_c, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_several_1_dc, y   , addrs = theguru.eth & statements & first_block = 12812312 & last_block = 12816561 & decache
+recon       , both, fast , export  , apps, acctExport, statement_gap_several_1_fresh, y   , addrs = theguru.eth & statements & first_block = 12812312 & last_block = 12816561 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_several_1_c, y   , addrs = theguru.eth & statements & first_block = 12812312 & last_block = 12816561 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_1_dc, y   , addrs = theguru.eth & statements & first_block = 12193773 & last_block = 12194311 & decache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_1_fresh, y   , addrs = theguru.eth & statements & first_block = 12193773 & last_block = 12194311 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_1_c, y   , addrs = theguru.eth & statements & first_block = 12193773 & last_block = 12194311 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_2_dc, y   , addrs = theguru.eth & statements & first_block = 12198893 & last_block = 12203868 & decache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_2_fresh, y   , addrs = theguru.eth & statements & first_block = 12198893 & last_block = 12203868 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_mixed_2_c, y   , addrs = theguru.eth & statements & first_block = 12198893 & last_block = 12203868 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_refund_1_dc, y   , addrs = theguru.eth & statements & first_block = 14204774 & last_block = 14204857 & decache
+recon       , both, fast , export  , apps, acctExport, statement_gap_refund_1_fresh, y   , addrs = theguru.eth & statements & first_block = 14204774 & last_block = 14204857 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_gap_refund_1_c, y   , addrs = theguru.eth & statements & first_block = 14204774 & last_block = 14204857 & fmt = json & cache
 on     , both, fast , export  , apps, acctExport, statement_failed_2572_2, y   , addrs = 0x65b0d5e1dc0dee0704f53f660aa865c72e986fc7 & statements & asset = 0xc713e5e149d5d0715dcd1c156a020976e7e56b88 & fmt = json & first_block = 11670418 & last_block = 11670420
 
 # Testing --accounting --transfers

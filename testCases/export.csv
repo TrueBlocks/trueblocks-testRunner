@@ -1,6 +1,9 @@
 enabled, mode, speed, route   , path, tool      , filename               , post, options
 recon  , cmd , fast , export  , apps, acctExport, export_help            , n   , @h
 recon  , cmd , fast , export  , apps, acctExport, export_help_long       , n   , help
+recon  , both, fast , export  , apps, acctExport, statement_dc_range_1   , y   , addrs = trueblocks.eth & statements & first_block = 0 & last_block = 9193814 & decache
+recon  , both, fast , export  , apps, acctExport, statement_dc_range_2   , y   , addrs = trueblocks.eth & statements & first_block = 9278039 & last_block = 9279454 & decache
+recon  , both, fast , export  , apps, acctExport, statement_dc_range_3   , y   , addrs = trueblocks.eth & statements & first_block = 12704456 & last_block = 12705893 & decache
 on     , cmd , fast , export  , apps, acctExport, export_no_params       , y   , 
 
 on     , both, fast , export  , apps, acctExport, simple_count           , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & count
@@ -224,18 +227,24 @@ recon  , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_2  , y   ,
 recon  , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_3  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & traces & fmt = json
 recon  , cmd , fast , export  , apps, acctExport, stmt_cache_notraces_4  , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 12704456 & last_block = 12705893 & decache
 recon  , both, fast , export  , apps, acctExport, statement_failed_2572_1, y   , addrs = 0x054993ab0f2b1acc0fdc65405ee203b4271bebe6 & statements & asset = 0xf5b2c59f6db42ffcdfc1625999c81fdf17953384 & fmt = json & last_block = 15549163 & max_records = 40
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_1_dc, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & decache
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_1_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & fmt = json & cache
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_1_c, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & fmt = json & cache
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_2_dc, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & decache
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_2_fresh, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json & cache
-recon-first , both, fast , export  , apps, acctExport, statement_internal_eth_2_c, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json & cache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_1_dc, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & decache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_1_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_1_c, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_2_dc, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & decache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_2_fresh, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
-recon-second, both, fast , export  , apps, acctExport, statement_failed_value_2_c, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_1_dc, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & decache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_1_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_1_c, y   , addrs = trueblocks.eth & statements & first_block = 12757257 & last_block = 12760514 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_2_dc, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & decache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_2_fresh, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_internal_eth_2_c, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_1_dc, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & decache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_1_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_1_c, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_dc, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & decache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_fresh, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_c, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_refund_1_dc, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & decache
+recon       , both, fast , export  , apps, acctExport, statement_refund_1_fresh, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_refund_1_c, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_refund_2_dc, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & decache
+recon       , both, fast , export  , apps, acctExport, statement_refund_2_fresh, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_refund_2_c, y   , addrs = theguru.eth & statements & first_block = 12778196 & last_block = 12778197 & fmt = json & cache
 on     , both, fast , export  , apps, acctExport, statement_failed_2572_2, y   , addrs = 0x65b0d5e1dc0dee0704f53f660aa865c72e986fc7 & statements & asset = 0xc713e5e149d5d0715dcd1c156a020976e7e56b88 & fmt = json & first_block = 11670418 & last_block = 11670420
 
 # Testing --accounting --transfers

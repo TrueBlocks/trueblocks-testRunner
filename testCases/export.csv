@@ -242,6 +242,13 @@ recon       , both, fast , export  , apps, acctExport, statement_failed_value_1_
 recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_dc, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & decache
 recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_fresh, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_failed_value_2_c, y   , addrs = trueblocks.eth & statements & first_block = 13050875 & last_block = 13050876 & fmt = json & cache
+# #4206: a failed inner call in a transaction that succeeds (its ETH never arrives)
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_1_dc, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 962064 & last_block = 962065 & decache
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_1_fresh, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 962064 & last_block = 962065 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_1_c, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 962064 & last_block = 962065 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_dc, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & decache
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_fresh, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & fmt = json & cache
+recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_c, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_dc, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & decache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_fresh, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_c, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache

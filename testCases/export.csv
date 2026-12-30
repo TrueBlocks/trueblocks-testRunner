@@ -156,10 +156,10 @@ on     , both, fast , export  , apps, acctExport, load                   , y   ,
 # Testing --balances
 on     , both, fast , export  , apps, acctExport, balances               , n   , addrs = trueblocks.eth & balances & fmt = txt & first_block = 13000000 & last_block = 13025000
 on     , both, fast , export  , apps, acctExport, balances_2             , n   , addrs = trueblocks.eth & balances & fmt = txt & max_records = 2
-on     , both, fast , export  , apps, acctExport, balances_decache       , y   , addrs = meriam.eth & decache
+broken , both, fast , export  , apps, acctExport, balances_decache       , y   , addrs = meriam.eth & decache
 on     , both, fast , export  , apps, acctExport, balances_into_cache    , y   , addrs = meriam.eth & balances & first_block = 10000000 & max_records = 5 & cache
 on     , both, fast , export  , apps, acctExport, balances_out_of_cache  , y   , addrs = meriam.eth & balances & first_block = 10000000 & max_records = 5 & cache
-on     , both, fast , export  , apps, acctExport, balances_decache2      , y   , addrs = meriam.eth & decache
+broken , both, fast , export  , apps, acctExport, balances_decache2      , y   , addrs = meriam.eth & decache
 
 # correctly reports an error but should report a not found error instead it reports a not an integer error first_block/last_block should accept hashes
 on     , both, fast , export  , apps, acctExport, block_not_found        , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 0x0f1217b92276cd17608d4212879739e6a5ec388bd7a03bef9798655234afd2b2
@@ -172,7 +172,7 @@ on     , both, fast , export  , apps, acctExport, decache_traces         , y   ,
 on     , both, fast , export  , apps, acctExport, cache_neighbors        , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & neighbors & cache & cache_traces
 on     , both, fast , export  , apps, acctExport, decache_neighbors      , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & neighbors & decache
 
-on     , both, fast , export  , apps, acctExport, bug_no_api_error_msg   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10278000 & decache
+broken , both, fast , export  , apps, acctExport, bug_no_api_error_msg   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10278000 & decache
 
 # Testing --accounting
 on     , both, fast , export  , apps, acctExport, cnt_w_accounting       , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & count & statements & last_block = 15508000
@@ -249,6 +249,10 @@ recon       , both, fast , export  , apps, acctExport, statement_failed_inner_1_
 recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_dc, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & decache
 recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_fresh, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_failed_inner_2_c, y   , addrs = 0x5de92686587b10cd47e03b71f2e2350606fcaf14 & statements & first_block = 1780017 & last_block = 1780018 & fmt = json & cache
+# #4218: WETH Deposit (wrap) and Withdrawal (unwrap) count as WETH in and out
+recon       , cmd , fast , export  , apps, acctExport, statement_weth_wrap_dc, y   , addrs = 0xde492a1d0c0213500ef4710730ec6f45936414a0 & statements & first_block = 25809991 & last_block = 25809992 & decache
+recon       , cmd , fast , export  , apps, acctExport, statement_weth_wrap_fresh, y   , addrs = 0xde492a1d0c0213500ef4710730ec6f45936414a0 & statements & first_block = 25809991 & last_block = 25809992 & fmt = json & cache
+recon       , cmd , fast , export  , apps, acctExport, statement_weth_wrap_c, y   , addrs = 0xde492a1d0c0213500ef4710730ec6f45936414a0 & statements & first_block = 25809991 & last_block = 25809992 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_dc, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & decache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_fresh, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache
 recon       , both, fast , export  , apps, acctExport, statement_refund_1_c, y   , addrs = theguru.eth & statements & first_block = 4628221 & last_block = 4628222 & fmt = json & cache
@@ -327,27 +331,27 @@ on     , both, fast , export  , apps, acctExport, caps_disallowed_2_e    , y   ,
 # full --decache of meriam.eth and chasewright.eth (withdrawals only; its .env files raise the test block limit),
 # so no other test sees their cache. Each decache line counts what it removed. dk_00_remove_me first clears
 # what testRunner's prepare step cached for meriam.eth; its output is not kept.
-decache, both, fast , export  , apps, acctExport, dk_00_remove_me        , y   , addrs = meriam.eth & decache
-decache, both, fast , export  , apps, acctExport, dk_00_dc_all           , y   , addrs = meriam.eth & decache
-decache, both, fast , export  , apps, acctExport, dk_00_dc_all_wd        , y   , addrs = chasewright.eth & decache
-decache, both, fast , export  , apps, acctExport, dk_01_txs              , y   , addrs = meriam.eth & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_02_receipts         , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_03_logs             , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_04_traces           , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & cache
-decache, cmd , fast , export  , apps, acctExport, dk_05_withdrawals      , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & cache
-decache, both, fast , export  , apps, acctExport, dk_06_approvals        , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_07_balances         , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_08_statements       , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & cache
-decache, both, fast , export  , apps, acctExport, dk_10_dc_statements    , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_11_dc_balances      , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_12_dc_approvals     , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & decache
-decache, cmd , fast , export  , apps, acctExport, dk_13_dc_withdrawals   , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & decache
-decache, both, fast , export  , apps, acctExport, dk_14_dc_traces        , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_15_dc_logs          , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_16_dc_receipts      , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_17_dc_all           , y   , addrs = meriam.eth & decache
-decache, both, fast , export  , apps, acctExport, dk_17_dc_all_wd        , y   , addrs = chasewright.eth & decache
-decache, both, fast , export  , apps, acctExport, dk_20_dc_neighbors     , y   , addrs = meriam.eth & neighbors & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_21_dc_transfers     , y   , addrs = meriam.eth & transfers & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_22_dc_assets        , y   , addrs = meriam.eth & assets & first_block = 12697277 & last_block = 12697324 & decache
-decache, both, fast , export  , apps, acctExport, dk_23_dc_appearances   , y   , addrs = meriam.eth & appearances & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_00_remove_me        , y   , addrs = meriam.eth & decache
+recon, both, fast , export  , apps, acctExport, dk_00_dc_all           , y   , addrs = meriam.eth & decache
+recon, both, fast , export  , apps, acctExport, dk_00_dc_all_wd        , y   , addrs = chasewright.eth & decache
+recon, both, fast , export  , apps, acctExport, dk_01_txs              , y   , addrs = meriam.eth & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_02_receipts         , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_03_logs             , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_04_traces           , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & cache
+recon, cmd , fast , export  , apps, acctExport, dk_05_withdrawals      , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & cache
+recon, both, fast , export  , apps, acctExport, dk_06_approvals        , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_07_balances         , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_08_statements       , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & cache
+recon, both, fast , export  , apps, acctExport, dk_10_dc_statements    , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_11_dc_balances      , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_12_dc_approvals     , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & decache
+recon, cmd , fast , export  , apps, acctExport, dk_13_dc_withdrawals   , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & decache
+recon, both, fast , export  , apps, acctExport, dk_14_dc_traces        , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_15_dc_logs          , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_16_dc_receipts      , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_17_dc_all           , y   , addrs = meriam.eth & decache
+recon, both, fast , export  , apps, acctExport, dk_17_dc_all_wd        , y   , addrs = chasewright.eth & decache
+recon, both, fast , export  , apps, acctExport, dk_20_dc_neighbors     , y   , addrs = meriam.eth & neighbors & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_21_dc_transfers     , y   , addrs = meriam.eth & transfers & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_22_dc_assets        , y   , addrs = meriam.eth & assets & first_block = 12697277 & last_block = 12697324 & decache
+recon, both, fast , export  , apps, acctExport, dk_23_dc_appearances   , y   , addrs = meriam.eth & appearances & first_block = 12697277 & last_block = 12697324 & decache

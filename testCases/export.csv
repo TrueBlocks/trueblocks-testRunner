@@ -210,13 +210,16 @@ on     , both, fast , export  , apps, acctExport, statement_3_bad        , y   ,
 recon  , both, fast , export  , apps, acctExport, statement_unfiltered   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 8860513 & last_block = 8860531 & fmt = json
 recon  , both, fast , export  , apps, acctExport, accounting_to_cache    , y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & last_block = 100
 recon  , cmd , fast , export  , apps, acctExport, statement_blob_fees    , y   , addrs = 0x9726bed3d2e3b4b6221d4eec4f35ea22b7198f57 & statements & last_block = 19973195 & fmt = json
+on     , both, fast , export  , apps, acctExport, statement_trace_retry_dc, y   , addrs = 0xf3e2084213a3e852bda758d0b26504cfefe2c8b2 & first_block = 15000000 & last_block = 15000001 & decache
 on     , both, fast , export  , apps, acctExport, statement_trace_retry  , y   , addrs = 0xf3e2084213a3e852bda758d0b26504cfefe2c8b2 & statements & first_block = 15000000 & last_block = 15000001 & fmt = json
 recon  , both, fast , export  , apps, acctExport, statement_filtered     , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & first_block = 8860513 & last_block = 8860531 & asset = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & fmt = json
 recon  , both, fast , export  , apps, acctExport, statement_filter_traces, y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & statements & traces & first_block = 8860513 & last_block = 8860531 & asset = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & fmt = json
 recon  , both, fast , export  , apps, acctExport, decache_statement      , y   , addrs = 0x05a56e2d52c817161883f50c441c3228cfe54d9f & decache
+on     , both, fast , export  , apps, acctExport, statement_wei_2_1_dc   , y   , addrs = 0x05a56e2d52c817161883f50c441c3228cfe54d9f & decache
 on     , both, fast , export  , apps, acctExport, statement_wei_2_1      , y   , addrs = 0x05a56e2d52c817161883f50c441c3228cfe54d9f & statements & fmt = json & max_records = 15
 on     , both, fast , export  , apps, acctExport, statement_tributes     , y   , addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & statements & first_block = 8769018 & last_block = 8769053 & fmt = json & asset = 0x0ba45a8b5d5575935b8158a88c631e9f9c95a2e5
 recon  , both, fast , export  , apps, acctExport, statement_2_asset_filt , y   , addrs = trueblocks.eth & statements & asset = 0xeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee & asset = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & fmt = csv & first_block = 8856476 & last_block = 9193814
+on     , both, fast , export  , apps, acctExport, accounting_intra_tokens_dc, y   , addrs = 0x6aED588ca2052CCFC907Db8c24dF4B7B95A29A5E & decache
 on     , both, fast , export  , apps, acctExport, accounting_intra_tokens, y   , addrs = 0x6aED588ca2052CCFC907Db8c24dF4B7B95A29A5E & max_records = 3 & accounting & fmt = json
 recon  , both, fast , export  , apps, acctExport, statement_norecon_1    , y   , addrs = trueblocks.eth & statements & first_block = 9278039 & last_block = 9279454 & fmt = json & asset = 0x6b175474e89094c44da98b954eedeac495271d0f
 on     , both, fast , export  , apps, acctExport, statement_token_ibt    , y   , addrs = 0xec3ef464bf821c3b10a18adf9ac7177a628e87cc & statements & first_block = 7005600 & last_block = 7005780 & fmt = json
@@ -292,6 +295,7 @@ recon  , both, fast , export  , apps, acctExport, assets_unfiltered      , y   ,
 recon  , both, fast , export  , apps, acctExport, assets_filtered        , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & assets & first_block = 8860513 & last_block = 8860531 & ether & fmt = json
 recon  , both, fast , export  , apps, acctExport, assets_filtered_rev    , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & assets & first_block = 8860513 & last_block = 8860531 & ether & fmt = json & reversed
 recon  , both, fast , export  , apps, acctExport, assets_filter_traces   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & assets & traces & first_block = 8860513 & last_block = 8860531 & ether & fmt = json
+on     , both, fast , export  , apps, acctExport, assets_wei_2_1_dc      , y   , addrs = 0x05a56e2d52c817161883f50c441c3228cfe54d9f & decache
 on     , both, fast , export  , apps, acctExport, assets_wei_2_1         , y   , addrs = 0x05a56e2d52c817161883f50c441c3228cfe54d9f & assets & fmt = json & max_records = 15
 on     , both, fast , export  , apps, acctExport, assets_forward         , y   , addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & assets & traces & last_block = 8769141 & ether & fmt = json
 on     , both, fast , export  , apps, acctExport, assets_tributes        , y   , addrs = 0x868b8fd259abfcfdf9634c343593b34ef359641d & assets & first_block = 8769018 & last_block = 8769053 & fmt = json
@@ -311,3 +315,32 @@ recon  , both, fast , export  , apps, acctExport, assets_norecon_1       , y   ,
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether
 on     , both, fast , export  , apps, acctExport, caps_allowed_e         , y   , addrs = trueblocks.eth & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether & fail_on_purpose
 on     , both, fast , export  , apps, acctExport, caps_disallowed_2_e    , y   , addrs = trueblocks.eth & wei & max_records = 3
+
+# --decache with a data option removes only that kind (#4199). Runs last: it starts and ends with a
+# full --decache of meriam.eth and chasewright.eth (withdrawals only; its .env files raise the test block limit),
+# so no other test sees their cache. Each decache line counts what it removed. dk_00_remove_me first clears
+# what testRunner's prepare step cached for meriam.eth; its output is not kept.
+decache, both, fast , export  , apps, acctExport, dk_00_remove_me        , y   , addrs = meriam.eth & decache
+decache, both, fast , export  , apps, acctExport, dk_00_dc_all           , y   , addrs = meriam.eth & decache
+decache, both, fast , export  , apps, acctExport, dk_00_dc_all_wd        , y   , addrs = chasewright.eth & decache
+decache, both, fast , export  , apps, acctExport, dk_01_txs              , y   , addrs = meriam.eth & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_02_receipts         , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_03_logs             , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_04_traces           , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & cache
+decache, cmd , fast , export  , apps, acctExport, dk_05_withdrawals      , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & cache
+decache, both, fast , export  , apps, acctExport, dk_06_approvals        , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_07_balances         , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_08_statements       , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & cache
+decache, both, fast , export  , apps, acctExport, dk_10_dc_statements    , y   , addrs = meriam.eth & statements & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_11_dc_balances      , y   , addrs = meriam.eth & balances & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_12_dc_approvals     , y   , addrs = meriam.eth & approvals & first_block = 12697277 & last_block = 12697324 & decache
+decache, cmd , fast , export  , apps, acctExport, dk_13_dc_withdrawals   , y   , addrs = chasewright.eth & withdrawals & first_block = 17048548 & last_block = 17052654 & decache
+decache, both, fast , export  , apps, acctExport, dk_14_dc_traces        , y   , addrs = meriam.eth & traces & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_15_dc_logs          , y   , addrs = meriam.eth & logs & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_16_dc_receipts      , y   , addrs = meriam.eth & receipts & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_17_dc_all           , y   , addrs = meriam.eth & decache
+decache, both, fast , export  , apps, acctExport, dk_17_dc_all_wd        , y   , addrs = chasewright.eth & decache
+decache, both, fast , export  , apps, acctExport, dk_20_dc_neighbors     , y   , addrs = meriam.eth & neighbors & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_21_dc_transfers     , y   , addrs = meriam.eth & transfers & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_22_dc_assets        , y   , addrs = meriam.eth & assets & first_block = 12697277 & last_block = 12697324 & decache
+decache, both, fast , export  , apps, acctExport, dk_23_dc_appearances   , y   , addrs = meriam.eth & appearances & first_block = 12697277 & last_block = 12697324 & decache

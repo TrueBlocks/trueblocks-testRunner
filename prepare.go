@@ -193,5 +193,19 @@ func clearCache() error {
 	}
 	logger.InfoG("Successfully ensured monitors exist")
 
+	// Build the monitors of mining pools before the tests. A pool has millions of appearances
+	// (0x2a65… has 5.7M): building its monitor takes about 25 seconds the first time and is
+	// quick after that. Silent freshens the monitor and returns nothing (list's block range only
+	// filters what it returns, never the freshening). Never export a pool's history here.
+	logger.InfoY("Ensuring monitors exist for mining pools...")
+	poolOpts := sdk.ListOptions{
+		Addrs:  []string{"0x2a65aca4d5fc5b5c859090a6c34d164135398226"}, // statement_uncle_depth6 (#4222)
+		Silent: true,
+	}
+	if _, _, err := poolOpts.List(); err != nil {
+		return fmt.Errorf("error ensuring pool monitors exist: %w", err)
+	}
+	logger.InfoG("Successfully ensured pool monitors exist")
+
 	return nil
 }

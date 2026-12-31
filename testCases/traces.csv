@@ -78,7 +78,6 @@ on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_listed_slow_2  ,y    ,trans
 on      ,both ,fast  ,traces ,tools ,getTraces ,ddos_filter_slow    ,y    ,fmt = json & filter = 0x22d799!0x22d79a!!!!
 
 # These work, but they are slow so we do not run them
-on      ,both ,fast  ,traces ,tools ,getTraces ,decache_remove_me   ,y    ,transactions = 4370000.* 4370001.* 4370002.* & decache
 on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter1          ,y    ,fmt = json & filter = 0x2ed0c4!0x2ed128!!0x8bbb73bcb5d553b5a556358d27625323fd781d37!1000!100 & cache
 on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter2          ,y    ,fmt = json & filter = 0x2ed0c4!0x2ed128!!0x8bbb73bcb5d553b5a556358d27625323fd781d37!!
 local   ,both ,fast  ,traces ,tools ,getTraces ,by_filter3          ,y    ,fmt = json & filter = 0x2ed0c4!0x2ed128!!0x8bbb73bcb5d553b5a556358d27625323fd781d37!!1
@@ -90,7 +89,6 @@ on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter8          ,y    ,fmt =
 on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter9          ,y    ,fmt = json & filter = 4370000!4370002!!!1!
 on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter10         ,y    ,fmt = json & filter = 4370000!4370002!!!!1
 on      ,both ,fast  ,traces ,tools ,getTraces ,by_filter11         ,y    ,fmt = json & filter = 4370000!4370002!!!1!2
-on      ,both ,fast  ,traces ,tools ,getTraces ,cache_remove_me     ,y    ,transactions = 4370000.* 4370001.* 4370002.* & cache
 
 # These do not work because :next and :prev are not parsed in goLang
 delay   ,both ,fast  ,traces ,tools ,getTraces ,first               ,y    ,transactions = 40500.0:next

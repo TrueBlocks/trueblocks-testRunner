@@ -101,3 +101,6 @@ on      ,both ,fast  ,tokens ,tools ,getTokens ,approvals_cache               ,y
 on      ,both ,fast  ,tokens ,tools ,getTokens ,caps_allowed                  ,y    ,addrs = trueblocks.eth & chain & fmt & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & fail_on_purpose
 on      ,both ,fast  ,tokens ,tools ,getTokens ,caps_disallowed_2             ,y    ,addrs = trueblocks.eth & ether
 on      ,both ,fast  ,tokens ,tools ,getTokens ,caps_disallowed_3             ,y    ,addrs = trueblocks.eth & wei
+# #4240: a contract with no balanceOf (the call reverts) has no readable balance; a token not yet deployed holds 0
+on      ,both ,fast  ,tokens ,tools ,getTokens ,no_balance_of                 ,y    ,addrs = 0x00000000000C2E074eC69A0dFb2997BA6C7d2e1e trueblocks.eth & blocks = 18000000 & fmt = json & no_cache
+on      ,both ,fast  ,tokens ,tools ,getTokens ,before_deploy                 ,y    ,addrs = 0x6b175474e89094c44da98b954eedeac495271d0f trueblocks.eth & blocks = 8000000 & fmt = json & no_cache

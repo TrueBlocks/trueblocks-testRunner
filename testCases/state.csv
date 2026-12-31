@@ -76,7 +76,7 @@ on      ,both ,fast  ,state ,tools ,getState ,uniswap_reserve                ,n 
 on      ,both ,fast  ,state ,tools ,getState ,uniswap_fail                   ,y    ,call & calldata = '0x0902f1ad()' & addrs = 0xbb2b8038a1640196fbe3e38816f3e67cba72d940 & blocks = 10092000
 on      ,both ,fast  ,state ,tools ,getState ,proxy_fail                     ,y    ,call & calldata = '0x0902f1ac()' & addrs = 0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B & blocks = 10092000
 on      ,both ,fast  ,state ,tools ,getState ,proxy_call_direct              ,y    ,call & calldata = '0x0902f1ac()' & addrs = 0xbb2b8038a1640196fbe3e38816f3e67cba72d940 & blocks = 10092000
-on      ,both ,fast  ,state ,tools ,getState ,proxy_for                      ,y    ,call & calldata = '0x0902f1ac()' & addrs = 0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B & proxy_for = 0xbb2b8038a1640196fbe3e38816f3e67cba72d940 & blocks = 10092000
+on      ,both ,fast  ,state ,tools ,getState ,proxy_for                      ,y    ,call & calldata = 'closeFactorMantissa()' & addrs = 0x3d9819210A31b4961b30EF54bE2aeD79B9c9Cd3B & proxy_for = 0x97bd4cc841fc999194174cd1803c543247a014fe & blocks = 10092000
 on      ,both ,fast  ,state ,tools ,getState ,proxy_2                        ,y    ,parts = all & addrs = 0x7cfb89D6DF1b89A678Dcaf42B9c262593e881E22 & fmt = json & blocks = 14000000
 on      ,both ,fast  ,state ,tools ,getState ,fail_art_not_call              ,y    ,addrs = 0xfb6916095ca1df60bb79ce92ce3ea74c37c5d359 & parts = accttype & blocks = 2500000 & articulate
 on      ,both ,fast  ,state ,tools ,getState ,eoa_send_fail1                 ,y    ,send & calldata = '0x12065fe0()' & addrs = 0xa4f29fc548856180f6b1e319ee4d86715875 & blocks = 6523977-6540000:2000
@@ -120,6 +120,12 @@ on      ,both ,fast  ,state ,tools ,getState ,redir_output_append            ,y 
 on      ,both ,fast  ,state ,tools ,getState ,cache_and_decache              ,y    ,addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 & blocks = 12000000 & cache & decache
 on      ,both ,fast  ,state ,tools ,getState ,cache_one                      ,y    ,addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 & blocks = 12000000 & cache
 on      ,both ,fast  ,state ,tools ,getState ,decache_one                    ,y    ,addrs = 0xa1e4380a3b1f749673e270229993ee55f35663b4 & blocks = 12000000 & decache
+
+# #4216: two getPair calls on the Uniswap V2 factory at one block, differing only in their arguments, each get their own cached answer
+on      ,cmd  ,fast  ,state ,tools ,getState ,call_args_dc_dai_weth          ,y    ,call & calldata = 0xe6a439050000000000000000000000006b175474e89094c44da98b954eedeac495271d0f000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 & addrs = 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f & blocks = 15000000 & decache
+on      ,cmd  ,fast  ,state ,tools ,getState ,call_args_dc_usdc_weth         ,y    ,call & calldata = 0xe6a43905000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 & addrs = 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f & blocks = 15000000 & decache
+on      ,cmd  ,fast  ,state ,tools ,getState ,call_args_cache_dai_weth       ,y    ,call & calldata = 0xe6a439050000000000000000000000006b175474e89094c44da98b954eedeac495271d0f000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 & addrs = 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f & blocks = 15000000 & cache
+on      ,cmd  ,fast  ,state ,tools ,getState ,call_args_cache_usdc_weth      ,y    ,call & calldata = 0xe6a43905000000000000000000000000a0b86991c6218b36c1d19d4a2e9eb0ce3606eb48000000000000000000000000c02aaa39b223fe8d0a0e5c4f27ead9083c756cc2 & addrs = 0x5C69bEe701ef814a2B6a3EDD4B1652CB9cc5aA6f & blocks = 15000000 & cache
 
 # Capabilities
 # chain & fmt & help & nocolor & noop & version & verbose & no_header & file & output & append & cache & decache & ether

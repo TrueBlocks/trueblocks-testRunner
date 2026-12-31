@@ -209,6 +209,10 @@ on          , cmd , fast , export  , apps, acctExport, statement_wd_shared_remov
 on          , cmd , fast , export  , apps, acctExport, statement_wd_shared_a_fresh, y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & statements & first_block = 17034871 & last_block = 17034872 & fmt = json & cache
 on          , cmd , fast , export  , apps, acctExport, statement_wd_shared_b_fresh, y   , addrs = 0x9d213de20afd12c56075137bcb68d0d386122a0c & statements & first_block = 17034871 & last_block = 17034872 & fmt = json & cache
 on          , cmd , fast , export  , apps, acctExport, statement_wd_shared_dc_stmts, y   , addrs = 0x6193f68d97921f4765d72a3e6964fc990c59e0e5 & addrs = 0x9d213de20afd12c56075137bcb68d0d386122a0c & statements & first_block = 17034871 & last_block = 17034872 & decache
+# #4194: a run that starts partway through must not cache its first block of a token for a later run that carries the balance across the gap
+on          , cmd , fast , export  , apps, acctExport, statement_first_in_run_dc, y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & statements & first_block = 24249506 & last_block = 24651305 & decache
+on          , cmd , fast , export  , apps, acctExport, statement_first_in_run_a_mid, y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & statements & first_block = 24651304 & last_block = 24651305 & fmt = json & cache
+on          , cmd , fast , export  , apps, acctExport, statement_first_in_run_b_span, y   , addrs = 0x9531c059098e3d194ff87febb587ab07b30b1306 & statements & first_block = 24249506 & last_block = 24651305 & fmt = json & cache
 on     , both, fast , export  , apps, acctExport, statement_2            , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json
 on     , both, fast , export  , apps, acctExport, statement_2_ether      , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json & ether
 on     , both, fast , export  , apps, acctExport, statement_3            , y   , addrs = 0x08166f02313feae18bb044e7877c808b55b5bf58 & statements & last_block = 4000000 & fmt = json
@@ -260,13 +264,11 @@ on     , both, fast , export  , apps, acctExport, statement_early_nft_bc_fresh, 
 on     , both, fast , export  , apps, acctExport, statement_early_nft_a9e3_remove_me, y   , addrs = 0x523b5b2cc58a818667c22c862930b141f85d49dd & statements & first_block = 5579174 & last_block = 5579175 & decache
 on     , both, fast , export  , apps, acctExport, statement_early_nft_a9e3_fresh, y   , addrs = 0x523b5b2cc58a818667c22c862930b141f85d49dd & statements & first_block = 5579174 & last_block = 5579175 & fmt = json & cache
 # #4222: a miner who also mined an uncle in the same block gets the block reward once
-on          , both, fast , export  , apps, acctExport, statement_uncle_miner_old, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & first_block = 2294 & last_block = 2295 & fmt = json & cache
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_remove_me, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & first_block = 2294 & last_block = 2295 & decache
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_fresh, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & first_block = 2294 & last_block = 2295 & fmt = json & cache
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_stmts_remove_me, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & first_block = 2294 & last_block = 2295 & decache
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_cached, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & first_block = 2294 & last_block = 2295 & fmt = json & cache
 # #4222: an uncle six blocks back still pays (block 1002650: 1.25 ETH)
-on          , both, fast , export  , apps, acctExport, statement_uncle_depth6_old, y   , addrs = 0x2a65aca4d5fc5b5c859090a6c34d164135398226 & statements & first_block = 1002650 & last_block = 1002651 & fmt = json & cache
 on          , both, fast , export  , apps, acctExport, statement_uncle_depth6_remove_me, y   , addrs = 0x2a65aca4d5fc5b5c859090a6c34d164135398226 & first_block = 1002650 & last_block = 1002651 & decache
 on          , both, fast , export  , apps, acctExport, statement_uncle_depth6_fresh, y   , addrs = 0x2a65aca4d5fc5b5c859090a6c34d164135398226 & statements & first_block = 1002650 & last_block = 1002651 & fmt = json & cache
 on          , both, fast , export  , apps, acctExport, statement_uncle_depth6_stmts_remove_me, y   , addrs = 0x2a65aca4d5fc5b5c859090a6c34d164135398226 & statements & first_block = 1002650 & last_block = 1002651 & decache

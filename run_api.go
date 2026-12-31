@@ -19,6 +19,9 @@ func (t *TestCase) ApiTest() (string, error) {
 
 	// Set the User-Agent header
 	request.Header.Set("User-Agent", "testRunner")
+	if t.NoCache {
+		request.Header.Set("X-TB-No-Cache", "true")
+	}
 
 	// A test's _curl.txt file, kept beside its gold files, gives the request's method
 	// (-X), headers (-H) and form body (-d), as the curl command line would.

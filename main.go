@@ -132,6 +132,8 @@ func parseCsv(filePath string) ([]TestCase, error) {
 				Post:     strings.Trim(csvRecord[7], " "),
 				Options:  strings.Trim(csvRecord[8], " "),
 			}
+			var noCache bool
+			rec.Options, noCache = takeNoCache(rec.Options)
 
 			isEnabled := rec.Enabled == "on"
 			if len(enableMarks) > 0 && enableMarks[0] != "" {
@@ -152,6 +154,7 @@ func parseCsv(filePath string) ([]TestCase, error) {
 				WorkingPath:  filepath.Join(getWorkingPath(), rec.Path, rec.Tool),
 				OrigOptions:  rec.Options,
 				SourceFile:   filePath,
+				NoCache:      noCache,
 			}
 
 			// order matters
@@ -188,6 +191,24 @@ func executeTemplate(color, tmplName, tmplCode string, data interface{}) string 
 	// }()
 	// colors.ColorsOn()
 	return color + tplBuffer.String() + colors.Off + strings.Repeat(" ", 135-len(tplBuffer.String()))
+}
+
+// takeNoCache removes no_cache from a row's options, so it is never passed to chifra or shown in the
+// output, and says whether it was there.
+func takeNoCache(options string) (string, bool) {
+	found := false
+	kept := []string{}
+	for _, part := range strings.Split(options, "&") {
+		if strings.TrimSpace(part) == "no_cache" {
+			found = true
+			continue
+		}
+		kept = append(kept, part)
+	}
+	if !found {
+		return options, false
+	}
+	return strings.TrimSpace(strings.Join(kept, "&")), true
 }
 
 func (t *TestCase) clean(removes string) string {

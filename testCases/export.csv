@@ -69,7 +69,7 @@ on     , both, fast , export  , apps, acctExport, factory_traces_v       , y   ,
 
 # Testing --articulation
 on     , both, fast , export  , apps, acctExport, old_bug2_1             , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_record = 1 & max_records = 1 & fmt = json
-slow   , both, fast , export  , apps, acctExport, old_bug2_336           , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_record = 336 & max_records = 2 & fmt = json
+on     , both, fast , export  , apps, acctExport, old_bug2_336           , y   , addrs = 0x000001f568875f378bf6d170b790967fe429c81a & articulate & first_block = 4071436 & last_block = 4071441 & fmt = json
 
 # Testing --logs
 on     , both, fast , export  , apps, acctExport, not_logs_topic_fail    , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & topic = 0x7d655c57f71464b6f83811c55d84009cd9f5221c
@@ -157,10 +157,8 @@ on     , both, fast , export  , apps, acctExport, load                   , y   ,
 # Testing --balances
 on     , both, fast , export  , apps, acctExport, balances               , n   , addrs = trueblocks.eth & balances & fmt = txt & first_block = 13000000 & last_block = 13025000
 on     , both, fast , export  , apps, acctExport, balances_2             , n   , addrs = trueblocks.eth & balances & fmt = txt & max_records = 2
-broken , both, fast , export  , apps, acctExport, balances_decache       , y   , addrs = meriam.eth & decache
 on     , both, fast , export  , apps, acctExport, balances_into_cache    , y   , addrs = meriam.eth & balances & first_block = 10000000 & max_records = 5 & cache
 on     , both, fast , export  , apps, acctExport, balances_out_of_cache  , y   , addrs = meriam.eth & balances & first_block = 10000000 & max_records = 5 & cache
-broken , both, fast , export  , apps, acctExport, balances_decache2      , y   , addrs = meriam.eth & decache
 
 # correctly reports an error but should report a not found error instead it reports a not an integer error first_block/last_block should accept hashes
 on     , both, fast , export  , apps, acctExport, block_not_found        , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 0x0f1217b92276cd17608d4212879739e6a5ec388bd7a03bef9798655234afd2b2
@@ -173,7 +171,8 @@ on     , both, fast , export  , apps, acctExport, decache_traces         , y   ,
 on     , both, fast , export  , apps, acctExport, cache_neighbors        , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & neighbors & cache & cache_traces
 on     , both, fast , export  , apps, acctExport, decache_neighbors      , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & neighbors & decache
 
-broken , both, fast , export  , apps, acctExport, bug_no_api_error_msg   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10278000 & decache
+on     , both, fast , export  , apps, acctExport, bug_no_api_error_msg_remove_me, y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10278000 & decache
+on     , both, fast , export  , apps, acctExport, bug_no_api_error_msg   , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 10277780 & last_block = 10278000 & decache
 
 # Testing --accounting
 on     , both, fast , export  , apps, acctExport, cnt_w_accounting       , y   , addrs = 0x001d14804b399c6ef80e64576f657660804fec0b & count & statements & last_block = 15508000
@@ -247,6 +246,8 @@ on     , cmd , fast , export  , apps, acctExport, statement_weth_wrap_fresh, y  
 on     , both, fast , export  , apps, acctExport, statement_early_nft_fresh, y   , addrs = 0xddfc2e10702d8a781727a34d83b3bb3ca94a3e91 & statements & first_block = 9821394 & last_block = 9821395 & fmt = json & no_cache
 on     , both, fast , export  , apps, acctExport, statement_early_nft_bc_fresh, y   , addrs = 0x523b5b2cc58a818667c22c862930b141f85d49dd & statements & first_block = 5536889 & last_block = 5536890 & fmt = json & no_cache
 on     , both, fast , export  , apps, acctExport, statement_early_nft_a9e3_fresh, y   , addrs = 0x523b5b2cc58a818667c22c862930b141f85d49dd & statements & first_block = 5579174 & last_block = 5579175 & fmt = json & no_cache
+# #4234: TheDAO is a token, not an NFT; its transfers are not skipped
+on     , both, fast , export  , apps, acctExport, statement_thedao_fresh, y   , addrs = 0xe2576f60803018c67927fa87adf23371b0d72010 & statements & first_block = 1650195 & last_block = 1650198 & fmt = json & no_cache
 # #4222: a miner who also mined an uncle in the same block gets the block reward once
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_remove_me, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & first_block = 2294 & last_block = 2295 & decache
 on          , both, fast , export  , apps, acctExport, statement_uncle_miner_fresh, y   , addrs = 0xd7e30ae310c1d1800f5b641baa7af95b2e1fd98c & statements & first_block = 2294 & last_block = 2295 & fmt = json & cache

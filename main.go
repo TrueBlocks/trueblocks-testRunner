@@ -11,6 +11,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"strings"
 	"syscall"
 	"text/template"
@@ -132,8 +133,8 @@ func parseCsv(filePath string) ([]TestCase, error) {
 				Post:     strings.Trim(csvRecord[7], " "),
 				Options:  strings.Trim(csvRecord[8], " "),
 			}
-			var noCache bool
-			rec.Options, noCache = takeNoCache(rec.Options)
+			var testCache string
+			rec.Options, testCache = takeTestCache(rec.Options)
 
 			isEnabled := rec.Enabled == "on"
 			if len(enableMarks) > 0 && enableMarks[0] != "" {
@@ -154,7 +155,7 @@ func parseCsv(filePath string) ([]TestCase, error) {
 				WorkingPath:  filepath.Join(getWorkingPath(), rec.Path, rec.Tool),
 				OrigOptions:  rec.Options,
 				SourceFile:   filePath,
-				NoCache:      noCache,
+				TestCache:    testCache,
 			}
 
 			// order matters
@@ -193,22 +194,26 @@ func executeTemplate(color, tmplName, tmplCode string, data interface{}) string 
 	return color + tplBuffer.String() + colors.Off + strings.Repeat(" ", 135-len(tplBuffer.String()))
 }
 
-// takeNoCache removes no_cache from a row's options, so it is never passed to chifra or shown in the
-// output, and says whether it was there.
-func takeNoCache(options string) (string, bool) {
-	found := false
+// testCacheSwitches are the cache switches a row may name. The word is sent to chifra unchanged
+// (TB_TEST_CACHE, or header X-TB-Test-Cache for api); chifra checks for the same word.
+var testCacheSwitches = []string{"cache_read_off"}
+
+// takeTestCache removes a cache switch from a row's options, so it is never passed to chifra as an
+// option or shown in the output, and returns it (empty if the row names none).
+func takeTestCache(options string) (string, string) {
+	found := ""
 	kept := []string{}
 	for _, part := range strings.Split(options, "&") {
-		if strings.TrimSpace(part) == "no_cache" {
-			found = true
+		if slices.Contains(testCacheSwitches, strings.TrimSpace(part)) {
+			found = strings.TrimSpace(part)
 			continue
 		}
 		kept = append(kept, part)
 	}
-	if !found {
-		return options, false
+	if found == "" {
+		return options, ""
 	}
-	return strings.TrimSpace(strings.Join(kept, "&")), true
+	return strings.TrimSpace(strings.Join(kept, "&")), found
 }
 
 func (t *TestCase) clean(removes string) string {

@@ -92,11 +92,11 @@ func (tr *Runner) Run(t *TestCase) error {
 		defer clearEnv()
 	}
 
-	// A no_cache row runs with chifra's no_cache switch on. cmd starts chifra as a child process, which
+	// A row naming a cache switch runs with it on. cmd starts chifra as a child process, which
 	// inherits this environment; sdk runs chifra in this process. api gets a header instead (run_api.go).
-	if t.NoCache && tr.Mode != "api" {
-		os.Setenv("TB_TEST_NO_CACHE", "true")
-		defer os.Unsetenv("TB_TEST_NO_CACHE")
+	if t.TestCache != "" && tr.Mode != "api" {
+		os.Setenv("TB_TEST_CACHE", t.TestCache)
+		defer os.Unsetenv("TB_TEST_CACHE")
 	}
 
 	wasTested = true

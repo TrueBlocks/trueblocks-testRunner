@@ -19,8 +19,8 @@ func (t *TestCase) ApiTest() (string, error) {
 
 	// Set the User-Agent header
 	request.Header.Set("User-Agent", "testRunner")
-	if t.NoCache {
-		request.Header.Set("X-TB-No-Cache", "true")
+	if t.TestCache != "" {
+		request.Header.Set("X-TB-Test-Cache", t.TestCache)
 	}
 
 	// A test's _curl.txt file, kept beside its gold files, gives the request's method

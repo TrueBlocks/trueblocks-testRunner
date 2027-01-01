@@ -32,10 +32,10 @@ type TestCase struct {
 	ApiOptions      string   `json:"apiOptions,omitempty"`
 	SdkOptionsArray []string `json:"sdkOptionArray,omitempty"`
 	OptionArray     []string `json:"optionArray,omitempty"`
-	// NoCache is set by no_cache in the row's options, which is removed from the options: the row runs
-	// with chifra's test-only no_cache switch on (TB_TEST_NO_CACHE for cmd and sdk, X-TB-No-Cache for
-	// api), so it never reads or writes the cache.
-	NoCache bool `json:"noCache,omitempty"`
+	// TestCache is the cache switch the row names (cache_read_off), removed from its options. It is
+	// sent to chifra unchanged: TB_TEST_CACHE for cmd and sdk, header X-TB-Test-Cache for api.
+	// cache_read_off: the row reads nothing from the cache, and writes only if it says cache.
+	TestCache string `json:"testCache,omitempty"`
 }
 
 func (t *TestCase) OptionsForMode(mode string) string {

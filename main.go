@@ -51,6 +51,10 @@ func main() {
 			logger.Fatal(err)
 		}
 
+		if err := prepareTestTokenFacts(); err != nil {
+			logger.Fatal(err)
+		}
+
 		// Only a recording run reads the regular ABI folder, so only it needs these downloaded
 		if isRecordingTestAbis() {
 			if err := downloadAbis(); err != nil {

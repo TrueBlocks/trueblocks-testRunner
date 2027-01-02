@@ -164,6 +164,8 @@ on     , both, fast , export  , apps, acctExport, balances_out_of_cache  , y   ,
 # correctly reports an error but should report a not found error instead it reports a not an integer error first_block/last_block should accept hashes
 on     , both, fast , export  , apps, acctExport, block_not_found        , y   , addrs = 0xf503017d7baf7fbc0fff7492b751025c6a78179b & first_block = 0x0f1217b92276cd17608d4212879739e6a5ec388bd7a03bef9798655234afd2b2
 
+# clears what an earlier run left in the cache for this account (cache_accounting caches its balances), so the counts below are this run's; its output is not kept
+on     , both, fast , export  , apps, acctExport, cache_setup_remove_me  , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & decache
 on     , both, fast , export  , apps, acctExport, cache_and_decache      , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & cache & decache
 on     , both, fast , export  , apps, acctExport, cache_one              , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & cache
 on     , both, fast , export  , apps, acctExport, decache_one            , y   , addrs = 0x04fe1f0c597fbc65700f4fba6f87501edc20e665 & first_block = 10277780 & last_block = 10278000 & decache
@@ -377,6 +379,14 @@ on   , both, fast , export  , apps, acctExport, statement_4189_N_internal_eth_fr
 on   , both, fast , export  , apps, acctExport, statement_4189_N_internal_eth_c, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json
 on   , both, fast , export  , apps, acctExport, statement_4189_O_failed_value_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache_read_off & cache
 on   , both, fast , export  , apps, acctExport, statement_4189_O_failed_value_c, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json
+
 # issue 4250 related
 on   , both, fast , export  , apps, acctExport, statement_4250_end_correction_fresh, y   , addrs = trueblocks.eth & statements & first_block = 22881682 & last_block = 22881699 & fmt = json & cache_read_off & cache
 on   , both, fast , export  , apps, acctExport, statement_4250_end_correction_c, y   , addrs = trueblocks.eth & statements & first_block = 22881682 & last_block = 22881699 & fmt = json
+
+# issue 4249 related
+on   , both, fast , export  , apps, acctExport, statement_4249_mint_burn_1, y   , addrs = 0x1db3439a222c519ab44bb1144fc28167b4fa6ee6 & statements & first_block = 4757700 & last_block = 5349166 & asset = 0xf53ad2c6851052a81b42133467480961b2321c09 & asset = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & fmt = json & cache_read_off
+on   , both, fast , export  , apps, acctExport, statement_4249_mint_burn_2, y   , addrs = 0x1db3439a222c519ab44bb1144fc28167b4fa6ee6 & statements & first_block = 5473985 & last_block = 6146512 & asset = 0x89d24a6b4ccb1b6faa2625fe562bdd9a23260359 & fmt = json & cache_read_off
+on   , both, fast , export  , apps, acctExport, statement_4249_located_v, y   , addrs = 0xd1220a0cf47c7b9be7a2e6ba89f429762e7b9adb & statements & first_block = 1211210 & last_block = 2012177 & asset = 0x89205a3a3b2a69de6dbf7f01ed13b2108b2c43e7 & fmt = json & cache_read_off
+on   , both, fast , export  , apps, acctExport, statement_4249_located_axs, y   , addrs = 0xddfc2e10702d8a781727a34d83b3bb3ca94a3e91 & statements & first_block = 11293013 & last_block = 11306102 & asset = 0xf5d669627376ebd411e34b98f19c868c8aba5ada & fmt = json & cache_read_off
+on   , both, fast , export  , apps, acctExport, statement_4249_located_g, y   , addrs = 0xddfc2e10702d8a781727a34d83b3bb3ca94a3e91 & statements & first_block = 13322731 & last_block = 13328198 & asset = 0xae7ab96520de3a18e5e111b5eaab095312d7fe84 & fmt = json & cache_read_off

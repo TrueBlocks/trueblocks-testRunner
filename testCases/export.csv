@@ -377,3 +377,6 @@ on   , both, fast , export  , apps, acctExport, statement_4189_N_internal_eth_fr
 on   , both, fast , export  , apps, acctExport, statement_4189_N_internal_eth_c, y   , addrs = theguru.eth & statements & first_block = 3984508 & last_block = 4019836 & fmt = json
 on   , both, fast , export  , apps, acctExport, statement_4189_O_failed_value_fresh, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json & cache_read_off & cache
 on   , both, fast , export  , apps, acctExport, statement_4189_O_failed_value_c, y   , addrs = trueblocks.eth & statements & first_block = 12504638 & last_block = 12504639 & fmt = json
+# issue 4250 related
+on   , both, fast , export  , apps, acctExport, statement_4250_end_correction_fresh, y   , addrs = trueblocks.eth & statements & first_block = 22881682 & last_block = 22881699 & fmt = json & cache_read_off & cache
+on   , both, fast , export  , apps, acctExport, statement_4250_end_correction_c, y   , addrs = trueblocks.eth & statements & first_block = 22881682 & last_block = 22881699 & fmt = json
